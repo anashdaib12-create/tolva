@@ -114,73 +114,101 @@
      --------------------------------------------------------- */
   /* افتتاحية الخط: قلم وهمي بيمشي على خط منتصف كل حرف من الشعار الأصلي.
      كل ضربة مقسومة لقطع قصيرة بعرض سماكة الحرف بمكانها، وهي قناع
-     بيكشف الشعار الفيكتور الأصلي. بالنهاية بنشيل الأقنعة كلها. */
+     بيكشف الشعار الفيكتور الأصلي. بالنهاية بنشيل الأقنعة كلها.
+     أداء: الأطوال محسوبة مسبقاً، رأس القلم طبقة HTML بتتحرك بـ transform،
+     الحروف اللي ما إجا دورها مخفية، واللي خلصت بينشال قناعها فوراً. */
   function runIntro(done) {
     var intro = $('#intro');
     if (!intro || !root.classList.contains('intro-on')) { if (intro) intro.remove(); done(); return; }
-    var stage = $('#introStage'), nib = $('#tvNib');
+    var stage = $('#introStage'), nib = $('#tvNib'), svg = stage.querySelector('svg');
     var RUNS = JSON.parse($('#introRuns').textContent);
     var SPEED = { word: 1500, dot: 0, orn: 2600, tag: 3900, tagdot: 0 };
     var BASE  = { word: .03, dot: .075, orn: .02, tag: .012, tagdot: .05 };
     var AIR   = { word: 2600, dot: 3200, orn: 4200, tag: 4200, tagdot: 4200 };
+    var VB_X = 600, VB_Y = 348, VB_W = 526, NIB_R = 6.5;
     var easeRun = function (t) { return -(Math.cos(Math.PI * t) - 1) / 2; };
     var easeDot = function (t) { return 1 - Math.pow(1 - t, 3); };
     var major = function (ph) { return ph === 'tagdot' ? 'tag' : ph; };
 
+    // نقاط كل قطعة من الـ d نفسه (مرة وحدة) عشان نحسب مكان القلم بدون getPointAtLength
+    function parse(el) {
+      var n = el.getAttribute('d').match(/-?[\d.]+/g).map(Number), pts = [], cum = [0];
+      for (var i = 0; i < n.length; i += 2) pts.push([n[i], n[i + 1]]);
+      for (var j = 1; j < pts.length; j++) cum.push(cum[j - 1] + Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]));
+      return { pts: pts, cum: cum };
+    }
+    function pointAt(sg, len) {
+      var g = sg.geo || (sg.geo = parse(sg.el)), c = g.cum, k = 1;
+      while (k < c.length - 1 && c[k] < len) k++;
+      var a = g.pts[k - 1], b = g.pts[k], span = (c[k] - c[k - 1]) || 1, f = Math.max(0, Math.min(1, (len - c[k - 1]) / span));
+      return { x: a[0] + (b[0] - a[0]) * f, y: a[1] + (b[1] - a[1]) * f };
+    }
+
+    var groups = {}, left = {};
+    Array.prototype.forEach.call(intro.querySelectorAll('.el'), function (g) { groups[g.getAttribute('data-el')] = g; });
     var plan = [], t = .3, last = null, lastPh = null;
     RUNS.forEach(function (r) {
       var ph = r[1], segs = r[0].map(function (id) {
-        var el = document.getElementById(id), L = el.getTotalLength();
-        return { el: el, L: L, c: parseFloat(el.getAttribute('data-c')) || L, w: parseFloat(el.getAttribute('stroke-width')) };
+        var el = document.getElementById(id);
+        return { el: el, L: parseFloat(el.getAttribute('data-l')), c: parseFloat(el.getAttribute('data-c')) || parseFloat(el.getAttribute('data-l')), w: parseFloat(el.getAttribute('stroke-width')) };
       });
       var C = 0; segs.forEach(function (sg) { sg.c0 = C; C += sg.c; });
-      var p0 = segs[0].el.getPointAtLength(0);
+      var p0 = pointAt(segs[0], 0);
       if (last) {
         var d = Math.hypot(p0.x - last.x, p0.y - last.y);
         var air = (lastPh && major(lastPh) !== major(ph) ? .07 : (ph === 'word' ? .012 : .004)) + d / AIR[ph];
-        plan.push({ type: 'air', a: last, b: { x: p0.x, y: p0.y }, t0: t, dur: air });
+        plan.push({ type: 'air', a: last, b: p0, t0: t, dur: air });
         t += air;
       }
       var dot = ph === 'dot' || ph === 'tagdot';
       var dur = dot ? BASE[ph] : BASE[ph] + C / SPEED[ph];
-      plan.push({ type: 'run', segs: segs, C: C, ph: ph, t0: t, dur: dur, dot: dot, idx: -1 });
+      plan.push({ type: 'run', segs: segs, C: C, ph: ph, t0: t, dur: dur, dot: dot, idx: -1, g: r[2] });
+      left[r[2]] = (left[r[2]] || 0) + 1;
       segs.forEach(function (sg) {
         sg.el.style.strokeDasharray = sg.L + ' ' + (sg.L + sg.w * 2 + 4);
         sg.el.style.strokeDashoffset = sg.L;
       });
       t += dur;
-      var ls = segs[segs.length - 1], pe = ls.el.getPointAtLength(ls.L);
-      last = { x: pe.x, y: pe.y }; lastPh = ph;
+      var ls = segs[segs.length - 1]; last = pointAt(ls, ls.L); lastPh = ph;
     });
-    var TOTAL = t, raf, start, ended = false, finished = false, timers = [];
+    var TOTAL = t, raf, start, ended = false, finished = false, timers = [], scale = 1, nibOn = false, first = 0;
 
+    function measure() { scale = svg.getBoundingClientRect().width / VB_W; nib.style.setProperty('--nib', (NIB_R * 2 * scale).toFixed(2) + 'px'); }
     function full(sg) { sg.el.style.strokeOpacity = 1; sg.el.style.strokeDasharray = 'none'; }
-    function setNib(x, y, r, o) { nib.setAttribute('cx', x); nib.setAttribute('cy', y); nib.setAttribute('r', r); nib.style.opacity = o; }
+    function setNib(x, y, r, o) {
+      nib.style.transform = 'translate3d(' + ((x - VB_X) * scale).toFixed(1) + 'px,' + ((y - VB_Y) * scale).toFixed(1) + 'px,0) scale(' + (r / NIB_R).toFixed(3) + ')';
+      nib.style.opacity = o; nibOn = true;
+    }
     function frame(now) {
       var s = (now - start) / 1000, nibSet = false;
-      for (var i = 0; i < plan.length; i++) {
+      for (var i = first; i < plan.length; i++) {
         var p = plan[i];
         if (s < p.t0) break;
         var k = Math.min(1, (s - p.t0) / p.dur);
         if (p.type === 'air') {
           if (k < 1) { var e = easeRun(k); setNib(p.a.x + (p.b.x - p.a.x) * e, p.a.y + (p.b.y - p.a.y) * e, 3, .28); nibSet = true; }
+          else if (i === first) first++;
           continue;
         }
-        if (p.done) continue;
-        var x = (p.dot ? easeDot(k) : easeRun(k)) * p.C, j = 0;
+        if (p.done) { if (i === first) first++; continue; }
+        if (p.idx < 0) groups[p.g].removeAttribute('visibility');
+        var x = (p.dot ? easeDot(k) : easeRun(k)) * p.C, j = Math.max(0, p.idx);
         while (j < p.segs.length - 1 && p.segs[j].c0 + p.segs[j].c <= x) j++;
         for (var q = Math.max(0, p.idx); q < j; q++) full(p.segs[q]);
         p.idx = j;
         var sg = p.segs[j], f = Math.max(0, Math.min(1, (x - sg.c0) / sg.c)), len = sg.L * f;
         sg.el.style.strokeOpacity = 1;
         sg.el.style.strokeDashoffset = sg.L - len;
-        if (k >= 1) { p.segs.forEach(full); p.done = true; }
-        else {
-          var pt = sg.el.getPointAtLength(len);
+        if (k >= 1) {
+          p.segs.forEach(full); p.done = true;
+          // الحرف خلص: نشيل قناعه (نفس الشكل بالضبط، بس أخف على الرسم)
+          if (--left[p.g] === 0) groups[p.g].removeAttribute('mask');
+        } else {
+          var pt = pointAt(sg, len);
           setNib(pt.x, pt.y, p.ph === 'word' ? Math.max(3.2, Math.min(6.5, sg.w * .55)) : 2.6, .95); nibSet = true;
         }
       }
-      if (!nibSet) nib.style.opacity = 0;
+      if (!nibSet && nibOn) { nib.style.opacity = 0; nibOn = false; }
       if (s < TOTAL + .05) raf = requestAnimationFrame(frame); else written();
     }
     // خلصت الكتابة: الشعار الأصلي بدون أقنعة، وهج خفيف، وقفة، وبعدين الموقع
@@ -189,7 +217,7 @@
       cancelAnimationFrame(raf);
       nib.style.opacity = 0;
       plan.forEach(function (p) { if (p.type === 'run') p.segs.forEach(full); });
-      Array.prototype.forEach.call(intro.querySelectorAll('[mask]'), function (g) { g.removeAttribute('mask'); });
+      Object.keys(groups).forEach(function (k) { groups[k].removeAttribute('mask'); groups[k].removeAttribute('visibility'); });
       intro.classList.add('is-done');
       stage.classList.add('is-settle');
       timers.push(setTimeout(finish, 1100));
@@ -197,6 +225,7 @@
     function finish() {
       if (finished) return; finished = true;
       timers.forEach(clearTimeout);
+      window.removeEventListener('resize', measure);
       intro.classList.add('is-out');
       root.classList.remove('intro-on');
       try { sessionStorage.setItem('tolva-intro', '1'); } catch (e) {}
@@ -204,6 +233,8 @@
       setTimeout(function () { intro.remove(); }, 1000);
     }
     intro.addEventListener('click', function () { if (!ended) written(); else finish(); });
+    window.addEventListener('resize', measure);
+    measure();
     // نبدأ على الفريم الجاي عشان ما يصير أي وميض
     requestAnimationFrame(function (n) { start = n; raf = requestAnimationFrame(frame); });
   }
