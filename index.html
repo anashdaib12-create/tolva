@@ -78,6 +78,7 @@
     </a>
     <nav class="nav" id="nav" aria-label="القائمة الرئيسية">
       <a href="#products">منتجاتنا</a>
+      <a href="#collection">الحليب المحموس</a>
       <a href="#philosophy">فلسفتنا</a>
       <a href="#story">قصتنا</a>
       <a href="#contact">تواصل معنا</a>
@@ -189,6 +190,67 @@
     </div>
   </section>
 
+  <!-- ============ 04أ تمهيد مجموعة الحليب المحموس ============ -->
+  <section class="prelude" id="prelude" aria-labelledby="preludeTitle">
+    <div class="container prelude__inner">
+      <div class="prelude__top" data-reveal="stage">
+        <svg class="prelude__arch" viewBox="0 0 600 420" fill="none" aria-hidden="true">
+          <path pathLength="1" d="M20 420V300a280 280 0 0 1 560 0v120"/>
+          <path pathLength="1" d="M38 420V300a262 262 0 0 1 524 0v120"/>
+        </svg>
+        <svg class="prelude__sprig" viewBox="0 0 120 64" fill="none" aria-hidden="true">
+          <path pathLength="1" d="M60 62V8"/>
+          <path pathLength="1" d="M60 50C46 50 36 43 32 31c14 0 24 7 28 19ZM60 50c14 0 24-7 28-19-14 0-24 7-28 19Z"/>
+          <path pathLength="1" d="M60 32c-10 0-17-5-20-14 10 0 17 5 20 14ZM60 32c10 0 17-5 20-14-10 0-17 5-20 14Z"/>
+          <path pathLength="1" d="M60 15c-4-4-4-9 0-13 4 4 4 9 0 13Z"/>
+        </svg>
+        <h2 class="prelude__title" id="preludeTitle"><span class="prelude__row"><span class="prelude__w" style="--i:0">حكاية</span> <span class="prelude__w" style="--i:1">تميّز</span></span> <span class="prelude__row"><span class="prelude__w" style="--i:2">وصلت</span> <span class="prelude__w" style="--i:3">لكل</span> <span class="prelude__w" style="--i:4"><em>المملكة</em></span></span></h2>
+      </div>
+      <div class="prelude__text">
+        <p class="prelude__lead" data-reveal="up">من أكثر أنواع المعمول رواجاً وتميّزاً، أصبح معمول الحليب المحموس من أبرز ما تقدمه تولفا لعشاق المذاق الأصيل.</p>
+        <p data-reveal="up">تجربة استثنائية جمعت بين الطعم الغني والجودة، لتصنع حضوراً مميزاً على مستوى المملكة.</p>
+      </div>
+      <div class="prelude__out" data-reveal="stage">
+        <p class="prelude__next">والآن... اكتشفوا مجموعة الحليب المحموس.</p>
+        <span class="prelude__thread" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04ب مجموعة الحليب المحموس (عرض فقط — بدون سلة) ============ -->
+  <section class="milk" id="collection" aria-labelledby="milkTitle">
+    <div class="milk__pattern" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-head milk__head">
+        <span class="kicker" data-reveal="up">تشكيلة تولفا</span>
+        <h2 id="milkTitle" data-reveal="up">مجموعة الحليب المحموس</h2>
+        <p data-reveal="up">ثلاثة أصناف من معمول الحليب المحموس بالتمر، لكل صنف علبته ونقشه.</p>
+      </div>
+      <div class="milk__grid">
+        <div class="milk__gallery" data-reveal="scale">
+          <div class="milk__stage" id="milkStage" tabindex="0" role="region" aria-roledescription="معرض صور" aria-label="صور الصنف">
+            <div class="milk__slides" id="milkSlides"></div>
+            <button class="gal-nav gal-nav--prev" type="button" data-gal="-1" aria-label="الصورة السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z"/></svg></button>
+            <button class="gal-nav gal-nav--next" type="button" data-gal="1" aria-label="الصورة التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
+            <span class="milk__view" id="milkView" aria-live="polite"></span>
+          </div>
+          <div class="milk__thumbs" id="milkThumbs"></div>
+        </div>
+        <div class="milk__info" data-reveal="up">
+          <h3 class="milk__pick" id="milkPick">اكتشف الأصناف</h3>
+          <div class="milk__tabs" role="tablist" aria-labelledby="milkPick" id="milkTabs"></div>
+          <div class="milk__detail" id="milkDetail" role="tabpanel" aria-live="polite">
+            <p class="milk__line">معمول بالحليب المحموس</p>
+            <h3 class="milk__name" id="milkName"></h3>
+            <p class="milk__en" id="milkEn" dir="ltr" lang="en"></p>
+            <p class="milk__note">للاستفسار عن الأسعار والتوفر وطلب هذا الصنف، تواصل معنا عبر واتساب.</p>
+            <a class="btn btn--primary milk__wa" id="milkWa" href="https://wa.me/966534228333" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>استفسر واطلب عبر واتساب</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ 05 القصة ============ -->
   <section class="story" id="story">
     <div class="container story__grid">
@@ -201,6 +263,9 @@
       </div>
       <div class="story__strip" data-reveal="scale" aria-label="علب تولفا بألوانها">
         <div class="strip" tabindex="0">
+          <img class="strip__new" src="images/collection/classic-closed-800.webp" srcset="images/collection/classic-closed-480.webp 480w, images/collection/classic-closed-800.webp 800w, images/collection/classic-closed-1568.webp 1568w" sizes="(min-width: 900px) 30vw, (min-width: 640px) 62vw, 86vw" alt="علبة معمول بالحليب المحموس — التمر كلاسيك، بنقش أزرق" loading="lazy" decoding="async" width="1568" height="2352">
+          <img class="strip__new" src="images/collection/caramel-pecan-closed-800.webp" srcset="images/collection/caramel-pecan-closed-480.webp 480w, images/collection/caramel-pecan-closed-800.webp 800w, images/collection/caramel-pecan-closed-1932.webp 1932w" sizes="(min-width: 900px) 30vw, (min-width: 640px) 62vw, 86vw" alt="علبة معمول بالحليب المحموس — التمر بالكراميل والبيكان، بنقش وردي" loading="lazy" decoding="async" width="1932" height="1932">
+          <img class="strip__new" src="images/collection/rahash-pistachio-closed-800.webp" srcset="images/collection/rahash-pistachio-closed-480.webp 480w, images/collection/rahash-pistachio-closed-800.webp 800w, images/collection/rahash-pistachio-closed-1568.webp 1568w" sizes="(min-width: 900px) 30vw, (min-width: 640px) 62vw, 86vw" alt="علبة معمول بالحليب المحموس — التمر بالرهش والفستق، بنقش أخضر" loading="lazy" decoding="async" width="1568" height="2352">
           <img src="images/gallery/box-maroon.jpg" alt="علبة تولفا باللون العنابي" loading="lazy" width="1400" height="1166">
           <img src="images/gallery/box-green.jpg" alt="علبة تولفا باللون الأخضر" loading="lazy" width="1400" height="1166">
           <img src="images/gallery/box-purple.jpg" alt="علب هدايا تولفا باللون البنفسجي" loading="lazy" width="1400" height="1166">
@@ -235,7 +300,7 @@
       <p>المملكة العربية السعودية — القصيم، البكيرية</p>
     </div>
     <nav class="footer__nav" aria-label="روابط">
-      <a href="#products">منتجاتنا</a><a href="#philosophy">فلسفتنا</a><a href="#story">قصتنا</a><a href="#contact">تواصل معنا</a>
+      <a href="#products">منتجاتنا</a><a href="#collection">الحليب المحموس</a><a href="#philosophy">فلسفتنا</a><a href="#story">قصتنا</a><a href="#contact">تواصل معنا</a>
     </nav>
     <div class="footer__contact">
       <a href="https://wa.me/966534228333" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg><span dir="ltr">+966 53 422 8333</span></a>
@@ -252,7 +317,11 @@
   <article class="pmodal__panel">
     <button class="icon-close" type="button" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24"><use href="#ic-x"/></svg></button>
     <div class="pmodal__media" id="pmMedia">
-      <img id="pmImg" alt="">
+      <div class="pmodal__frame" id="pmFrame">
+        <img id="pmImg" alt="">
+        <button class="gal-nav gal-nav--prev" type="button" data-pm="-1" aria-label="الصورة السابقة" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z"/></svg></button>
+        <button class="gal-nav gal-nav--next" type="button" data-pm="1" aria-label="الصورة التالية" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
+      </div>
       <div class="pmodal__thumbs" id="pmThumbs"></div>
     </div>
     <div class="pmodal__body">

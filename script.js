@@ -242,6 +242,18 @@
   /* ---------------------------------------------------------
      4) المنتجات
      --------------------------------------------------------- */
+  /* سحب أفقي باللمس — في الاتجاه العربي: السحب لليمين = التالي */
+  function onSwipe(el, cb) {
+    if (!el) return;
+    var x0 = null, y0 = 0, t0 = 0;
+    el.addEventListener('touchstart', function (e) { var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); }, { passive: true });
+    el.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3 && Date.now() - t0 < 900) cb(dx > 0 ? 1 : -1);
+    }, { passive: true });
+  }
+
   var PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>';
   function renderGrid() {
     var grid = $('#productGrid');
@@ -307,27 +319,44 @@
       '<tr><td>الألياف الغذائية</td><td>' + n.fiber + ' جم</td></tr>';
     $('#pmIngr').innerHTML = p.ingredients.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('');
     // الصور: صورة المنتج + صور العلبة/المرطبان
-    var imgs = [p.image].concat(p.photos || []);
-    setModalImage(imgs[0], 0);
-    $('#pmThumbs').innerHTML = imgs.length > 1 ? imgs.map(function (src, i) {
-      return '<button type="button" class="' + (i === 0 ? 'is-active' : '') + '" data-img="' + i + '" aria-label="صورة ' + (i + 1) + '"><img src="' + src + '" alt=""></button>';
+    mImgs = [p.image].concat(p.photos || []);
+    mIdx = -1;
+    $('#pmThumbs').innerHTML = mImgs.length > 1 ? mImgs.map(function (src, i) {
+      return '<button type="button" data-img="' + i + '" aria-label="صورة ' + (i + 1) + ' من ' + mImgs.length + '"><img src="' + src + '" alt="" loading="lazy"></button>';
     }).join('') : '';
     $$('#pmThumbs button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        $$('#pmThumbs button').forEach(function (x) { x.classList.toggle('is-active', x === b); });
-        setModalImage(imgs[+b.getAttribute('data-img')], +b.getAttribute('data-img'));
-      });
+      b.addEventListener('click', function () { setModalImage(+b.getAttribute('data-img')); });
     });
+    $$('[data-pm]', modal).forEach(function (b) { b.hidden = mImgs.length < 2; });
+    setModalImage(0, true);
     updateModalQty();
     modal.hidden = false; document.body.style.overflow = 'hidden';
     panel.scrollTop = 0; var body = $('.pmodal__body', modal); if (body) body.scrollTop = 0;
     $('.icon-close', modal).focus({ preventScroll: true });
     if (!fromHash && location.hash !== '#p-' + id) history.pushState(null, '', '#p-' + id);
   }
-  function setModalImage(src, i) {
+  /* معرض النافذة: أسهم + سحب + لوحة المفاتيح، مع انتقال ناعم */
+  var mImgs = [], mIdx = 0, mFadeT = null;
+  function setModalImage(i, instant) {
+    var n = mImgs.length; if (!n) return;
+    i = (i + n) % n; if (i === mIdx) return;
+    mIdx = i;
     var img = $('#pmImg');
-    img.src = src; img.alt = fullName(mProduct); img.classList.toggle('is-photo', i > 0);
+    var apply = function () {
+      img.src = mImgs[i]; img.alt = fullName(mProduct) + (n > 1 ? ' — صورة ' + (i + 1) + ' من ' + n : '');
+      img.classList.toggle('is-photo', i > 0);
+      var show = function () { img.classList.remove('is-fading'); };
+      if (img.complete) requestAnimationFrame(show); else { img.onload = show; img.onerror = show; }
+    };
+    clearTimeout(mFadeT);
+    if (instant || reduceMotion) { apply(); img.classList.remove('is-fading'); }
+    else { img.classList.add('is-fading'); mFadeT = setTimeout(apply, 180); }
+    $$('#pmThumbs button').forEach(function (x, k) { x.classList.toggle('is-active', k === i); x.setAttribute('aria-current', k === i ? 'true' : 'false'); });
   }
+  $$('[data-pm]', modal).forEach(function (b) {
+    b.addEventListener('click', function () { setModalImage(mIdx + +b.getAttribute('data-pm')); });
+  });
+  onSwipe($('#pmFrame'), function (dir) { if (mImgs.length > 1) setModalImage(mIdx + dir); });
   function updateModalQty() { $('#pmQty').textContent = mQty; $('[data-q="-1"]', modal).disabled = mQty <= 1; }
   function closeProduct(fromHash) {
     if (modal.hidden) return;
@@ -485,6 +514,9 @@
   });
   $('#pmAdd').addEventListener('click', function () { if (mProduct) add(mProduct.id, mQty); });
   document.addEventListener('keydown', function (e) {
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !modal.hidden && drawer.hidden && co.hidden && mImgs.length > 1) {
+      setModalImage(mIdx + (e.key === 'ArrowLeft' ? 1 : -1)); return;
+    }
     if (e.key !== 'Escape') return;
     if (!co.hidden) closeCheckout(); else if (!drawer.hidden) closeCart(); else if (!modal.hidden) closeProduct(); else closeToast();
   });
@@ -526,7 +558,106 @@
     }
   }
 
+  /* ---------------------------------------------------------
+     7) مجموعة الحليب المحموس — عرض فقط، الطلب عبر واتساب
+     الأسماء منقولة حرفياً من ملصقات العلب. لا أسعار ولا مكونات بعد.
+     --------------------------------------------------------- */
+  var MILK = [
+    { id: 'classic', name: 'التمر كلاسيك', en: 'Maamoul with Dates classic', tone: '#EFE6D6', w: { closed: 1568 } },
+    { id: 'caramel-pecan', name: 'التمر بالكراميل والبيكان', en: 'Roasted Powder Milk Maamoul with Caramel and Pecan Dates', tone: '#E9DDD0', w: { closed: 1932 } },
+    { id: 'rahash-pistachio', name: 'التمر بالرهش والفستق', en: 'Maamoul with Rahash and Pistachios Dates', tone: '#E8E1D2', w: { closed: 1568 } }
+  ];
+  var MILK_VIEWS = [
+    { k: 'open', label: 'العلبة مفتوحة' },
+    { k: 'detail', label: 'عن قرب' },
+    { k: 'closed', label: 'العلبة مغلقة' }
+  ];
+  function initMilk() {
+    var stage = $('#milkStage'); if (!stage) return;
+    var slidesEl = $('#milkSlides'), thumbsEl = $('#milkThumbs'), tabsEl = $('#milkTabs');
+    var cur = -1, idx = 0, layer = null, turn = 0, MILK_KEY = 'tolva-milk-flavor';
+    var srcOf = function (f, v, w) { return 'images/collection/' + f.id + '-' + v + '-' + w + '.webp'; };
+    var srcset = function (f, v) {
+      var full = (f.w[v] || 1568);
+      return [480, 800, full].map(function (w) { return srcOf(f, v, w) + ' ' + w + 'w'; }).join(', ');
+    };
+    tabsEl.innerHTML = MILK.map(function (f, i) {
+      return '<button class="milk__tab" type="button" role="tab" id="milkTab-' + f.id + '" aria-controls="milkDetail" data-milk="' + i + '">' +
+        '<span class="milk__pic"><img src="images/collection/' + f.id + '-piece.webp" alt="" width="296" height="370" loading="lazy" decoding="async"></span>' +
+        '<span class="milk__cap">' + esc(f.name) + '</span></button>';
+    }).join('');
+    function show(i) {
+      var n = MILK_VIEWS.length; i = (i + n) % n; idx = i;
+      $$('.milk__slide', layer).forEach(function (s, k) { var on = k === i; s.classList.toggle('is-active', on); s.setAttribute('aria-hidden', on ? 'false' : 'true'); });
+      $$('button', thumbsEl).forEach(function (b, k) { b.classList.toggle('is-active', k === i); b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+      $('#milkView').textContent = MILK_VIEWS[i].label + ' · ' + (i + 1) + ' / ' + n;
+    }
+    /* تلاشٍ متقاطع: الصورة الجديدة تظهر فوق القديمة بعد اكتمال تحميلها، فلا يظهر فراغ */
+    function swapLayer(next, instant) {
+      var mine = ++turn;
+      layer = next;
+      if (instant || reduceMotion) { slidesEl.innerHTML = ''; slidesEl.appendChild(next); return; }
+      next.classList.add('is-entering');
+      slidesEl.appendChild(next);
+      var started = false;
+      var go = function () {
+        if (started) return; started = true;
+        if (mine !== turn) { next.remove(); return; }
+        void next.offsetWidth; next.classList.remove('is-entering');
+        setTimeout(function () { while (mine === turn && slidesEl.firstChild !== next) slidesEl.firstChild.remove(); }, 800);
+      };
+      var img = $$('.milk__slide img:not(.milk__blur)', next)[idx];
+      if (img.decode) img.decode().then(go, go); else { img.onload = go; img.onerror = go; }
+      setTimeout(go, 2500);
+    }
+    function select(fi, focusTab) {
+      if (fi === cur) return;
+      var first = cur < 0; cur = fi; var f = MILK[fi];
+      try { sessionStorage.setItem(MILK_KEY, f.id); } catch (e) {}
+      $$('.milk__tab', tabsEl).forEach(function (b, k) {
+        var on = k === fi; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+        if (on && focusTab) b.focus();
+      });
+      $('#milkDetail').setAttribute('aria-labelledby', 'milkTab-' + f.id);
+      var next = document.createElement('div');
+      next.className = 'milk__layer'; next.style.setProperty('--tone', f.tone);
+      next.innerHTML = MILK_VIEWS.map(function (v, k) {
+        var sq = f.w[v.k] === 1932;
+        return '<figure class="milk__slide milk__slide--' + v.k + (sq ? ' is-square' : '') + (k === idx ? ' is-active' : '') + '">' +
+          (sq ? '<img class="milk__blur" src="' + srcOf(f, v.k, 480) + '" alt="" aria-hidden="true" loading="lazy">' : '') +
+          '<img src="' + srcOf(f, v.k, 800) + '" srcset="' + srcset(f, v.k) + '" sizes="(min-width: 900px) 520px, 92vw" ' +
+          'alt="معمول بالحليب المحموس — ' + esc(f.name) + ' — ' + v.label + '" decoding="async"' + (first ? ' loading="lazy"' : '') + '></figure>';
+      }).join('');
+      swapLayer(next, first);
+      if (first) thumbsEl.innerHTML = MILK_VIEWS.map(function (v, k) {
+        return '<button type="button" data-mv="' + k + '" aria-label="' + v.label + '"><img src="' + srcOf(f, v.k, 480) + '" alt="" loading="lazy" decoding="async"><span>' + v.label + '</span></button>';
+      }).join('');
+      else $$('img', thumbsEl).forEach(function (im, k) {
+        var pre = new Image(); pre.onload = function () { if (cur === fi) im.src = pre.src; }; pre.src = srcOf(f, MILK_VIEWS[k].k, 480);
+      });
+      var name = $('#milkName'); name.textContent = f.name;
+      $('#milkEn').textContent = f.en;
+      $('#milkWa').href = 'https://wa.me/' + CHECKOUT.whatsapp + '?text=' + encodeURIComponent('مرحباً تولفا، أرغب بالاستفسار عن: معمول بالحليب المحموس — ' + f.name);
+      var det = $('#milkDetail'); det.classList.remove('is-in'); void det.offsetWidth; det.classList.add('is-in');
+      show(idx);
+    }
+    tabsEl.addEventListener('click', function (e) { var b = e.target.closest('[data-milk]'); if (b) select(+b.getAttribute('data-milk')); });
+    tabsEl.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0; if (!d) return;
+      e.preventDefault(); select((cur + d + MILK.length) % MILK.length, true);
+    });
+    thumbsEl.addEventListener('click', function (e) { var b = e.target.closest('[data-mv]'); if (b) show(+b.getAttribute('data-mv')); });
+    $$('[data-gal]', stage).forEach(function (b) { b.addEventListener('click', function () { show(idx + +b.getAttribute('data-gal')); }); });
+    stage.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx + 1); } else if (e.key === 'ArrowRight') { e.preventDefault(); show(idx - 1); }
+    });
+    onSwipe(stage, function (dir) { show(idx + dir); });
+    var saved = null; try { saved = sessionStorage.getItem(MILK_KEY); } catch (e) {}
+    var start = 0; MILK.forEach(function (f, i) { if (f.id === saved) start = i; });
+    select(start);
+  }
+
   /* التشغيل */
-  renderGrid(); initFilters(); renderCart();
+  renderGrid(); initFilters(); renderCart(); initMilk();
   runIntro(function () { initReveal(); routeFromHash(); });
 })();
