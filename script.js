@@ -70,13 +70,38 @@
       image: 'images/products/jawziya.webp', photos: ['images/gallery/box-purple.jpg'],
       ingredients: ['دقيق', 'سكر', 'بيض', 'حليب', 'كراميل', 'جلوكوز', 'فانيليا'],
       nutrition: { energy: 115, protein: 4, fat: 7, carbs: 12, fiber: 2 }
+    },
+    /* منتجات مضافة من صور العميل: order = 'whatsapp'.
+       عدد الحبات والوزن والمكونات والقيم الغذائية تُضاف عند تأكيدها، وما دامت ناقصة لا يظهر مكانها شيء */
+    {
+      id: 'mini-abyad', name: 'ميني بايتس حشوة تمر', variant: 'بالعجينة الفاتحة', category: ['sha3biyat'],
+      color: '#8C7F63', pattern: 'gold', order: 'whatsapp',
+      image: 'images/products/mini-abyad.webp', photos: ['images/gallery/mini-abyad.webp']
+    },
+    {
+      id: 'jawziya-caramel', name: 'جوزية بالكراميل', variant: 'محشوة بالكراميل', category: ['sha3biyat'],
+      color: '#7C6FA0', pattern: 'purple', order: 'whatsapp',
+      image: 'images/products/jawziya-caramel.webp', photos: ['images/gallery/jawziya-caramel.webp']
+    },
+    {
+      id: 'habba-kamila', name: 'معمول الحبة الكاملة بالتمر', variant: 'بدون سكر', category: ['maamoul', 'nosugar'],
+      weight: 545, color: '#5C6B52', pattern: 'green', order: 'whatsapp',
+      image: 'images/products/habba-kamila.webp', photos: ['images/gallery/habba-jar.webp', 'images/gallery/habba-detail.webp']
+    },
+    {
+      id: 'petitfour-fustuq', name: 'بيتيفور فستق', variant: 'مغطى بالفستق', category: ['petitfour'],
+      color: '#85606B', pattern: 'maroon', order: 'whatsapp',
+      image: 'images/products/petitfour-fustuq.webp', photos: ['images/gallery/petitfour-1.webp', 'images/gallery/petitfour-2.webp']
     }
   ];
 
   /* ---------------------------------------------------------
      2) روابط الطلب — كل أزرار الطلب تفتح المتجر الرسمي على سلة
      --------------------------------------------------------- */
-  var LINKS = { store: 'https://salla.sa/tolva', whatsapp: '966534228333' };
+  var LINKS = { store: 'https://salla.sa/tolva', whatsapp: '966534228333', inquiry: '962790354412' };
+  function inquiryUrl(p) {
+    return 'https://wa.me/' + LINKS.inquiry + '?text=' + encodeURIComponent('مرحباً تولفا، أرغب بالاستفسار عن السعر والتوفر وطلب: ' + fullName(p));
+  }
 
   var root = document.documentElement;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -232,6 +257,9 @@
     }, { passive: true });
   }
 
+  function meta(p) {
+    return [p.pieces ? p.pieces + ' حبة' : '', p.weight ? p.weight + ' جرام تقريباً' : ''].filter(Boolean).join(' · ');
+  }
   function renderGrid() {
     var grid = $('#productGrid');
     grid.innerHTML = PRODUCTS.map(function (p) {
@@ -244,9 +272,11 @@
         '<div class="card__body">' +
           '<h3 class="card__name">' + esc(p.name) + '</h3>' +
           '<p class="card__sub">' + esc(p.variant) + '</p>' +
-          '<p class="card__meta">' + p.pieces + ' حبة · ' + p.weight + ' جرام تقريباً</p>' +
+          (meta(p) ? '<p class="card__meta">' + meta(p) + '</p>' : '') +
           '<div class="card__foot">' +
-            '<a class="btn btn--primary btn--block card__store" href="' + LINKS.store + '" target="_blank" rel="noopener" aria-label="اطلب ' + esc(p.name) + ' من المتجر الرسمي">اطلب من المتجر الرسمي</a>' +
+            (p.order === 'whatsapp'
+              ? '<a class="btn btn--primary btn--block card__store" href="' + inquiryUrl(p) + '" target="_blank" rel="noopener" aria-label="استفسر عن ' + esc(fullName(p)) + ' عبر واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>استفسر عبر واتساب</a>'
+              : '<a class="btn btn--primary btn--block card__store" href="' + LINKS.store + '" target="_blank" rel="noopener" aria-label="اطلب ' + esc(p.name) + ' من المتجر الرسمي">اطلب من المتجر الرسمي</a>') +
             '<button class="card__more" type="button" data-open="' + p.id + '">التفاصيل</button>' +
           '</div>' +
         '</div>' +
@@ -276,21 +306,27 @@
     lastFocus = document.activeElement;
     var panel = $('.pmodal__panel', modal);
     panel.style.setProperty('--c', p.color); panel.style.setProperty('--pat', patUrl(p));
-    $('#pmTag').textContent = p.category.indexOf('nosugar') > -1 ? 'بدون سكر' : (p.category.indexOf('maamoul') > -1 ? 'معمول' : 'شعبيات');
+    $('#pmTag').textContent = p.category.indexOf('nosugar') > -1 ? 'بدون سكر' : (p.category.indexOf('maamoul') > -1 ? 'معمول' : (p.category.indexOf('petitfour') > -1 ? 'بيتيفور' : 'شعبيات'));
     $('#pmName').textContent = p.name;
     $('#pmSub').textContent = p.variant;
     $('#pmSpecs').innerHTML =
-      '<div><dt>عدد الحبات</dt><dd>' + p.pieces + '</dd></div>' +
-      '<div><dt>الوزن الصافي ±</dt><dd>' + p.weight + ' جم</dd></div>' +
-      '<div><dt>سعرات الحبة</dt><dd>' + p.nutrition.energy + '</dd></div>';
+      (p.pieces ? '<div><dt>عدد الحبات</dt><dd>' + p.pieces + '</dd></div>' : '') +
+      (p.weight ? '<div><dt>الوزن الصافي ±</dt><dd>' + p.weight + ' جم</dd></div>' : '') +
+      (p.nutrition ? '<div><dt>سعرات الحبة</dt><dd>' + p.nutrition.energy + '</dd></div>' : '');
+    $('#pmSpecs').hidden = !(p.pieces || p.weight || p.nutrition);
     var n = p.nutrition;
-    $('#pmNutri').innerHTML =
+    $('#pmNutri').innerHTML = !n ? '' :
       '<tr><td>الطاقة</td><td>' + n.energy + ' سعرة</td></tr>' +
       '<tr><td>البروتين</td><td>' + n.protein + ' جم</td></tr>' +
       '<tr><td>الدهون الكلية</td><td>' + n.fat + ' جم</td></tr>' +
       '<tr><td>الكربوهيدرات</td><td>' + n.carbs + ' جم</td></tr>' +
       '<tr><td>الألياف الغذائية</td><td>' + n.fiber + ' جم</td></tr>';
-    $('#pmIngr').innerHTML = p.ingredients.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('');
+    $('#pmIngr').innerHTML = (p.ingredients || []).map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('');
+    $('#pmNutriH').hidden = $('#pmNutri').hidden = !n;
+    $('#pmIngrH').hidden = $('#pmIngr').hidden = !p.ingredients;
+    var wa = p.order === 'whatsapp';
+    $('.pmodal__store', modal).hidden = wa; $('#pmInquiry').hidden = !wa;
+    if (wa) $('#pmWa').href = inquiryUrl(p);
     // الصور: صورة المنتج + صور العلبة/المرطبان
     mImgs = [p.image].concat(p.photos || []);
     mIdx = -1;
@@ -492,7 +528,95 @@
     select(start);
   }
 
+  /* ---------------------------------------------------------
+     8) فيلم الواجهة: 1 فتح العلبة ← 2 المرطبان واليد ← 3 الماكرو ← 4 القمح ← 1
+     كل مشهد يُحمَّل قبل دوره بقليل، ويتلاشى فوق السابق في آخر ثانية منه.
+     إذا تأخر التحميل يبقى آخر إطار ظاهراً، فلا يظهر فراغ ولا قطع.
+     y = موضع القصّ العمودي على الكمبيوتر حتى لا يُقصّ المنتج
+     --------------------------------------------------------- */
+  var SCENES = [{ n: 1, y: '62%' }, { n: 2, y: '14%' }, { n: 3, y: '52%' }, { n: 4, y: '50%' }];
+  var FADE = .95;
+  function initHero() {
+    var film = $('#heroFilm'), pauseBtn = $('#heroPause');
+    if (!film) return { play: function () {} };
+    var wide = window.matchMedia('(min-width: 640px)');
+    var save = navigator.connection && navigator.connection.saveData;
+    // صورة ثابتة للعلبة المفتوحة: عند تقليل الحركة أو توفير البيانات أو منع التشغيل التلقائي
+    function still() {
+      $$('#heroPoster source').forEach(function (x) { x.srcset = x.srcset.replace('hero-poster', 'hero-still'); });
+      var im = $('#heroPoster img'); im.src = im.src.replace('hero-poster', 'hero-still');
+    }
+    if (reduceMotion || save) { if (save) still(); return { play: function () {} }; }
+
+    var vids = SCENES.map(function (sc) {
+      var v = document.createElement('video');
+      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = 'none';
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+      v.tabIndex = -1; v.disablePictureInPicture = true; v.style.setProperty('--y', sc.y);
+      film.appendChild(v); return v;
+    });
+    var cur = 0, z = 1, started = false, fading = false, inView = true, userPaused = false, raf = 0;
+    function load(i) {
+      var v = vids[i], src = 'media/hero-' + SCENES[i].n + (wide.matches ? '-d' : '-m') + '.mp4';
+      if (v.getAttribute('src') !== src) { v.preload = 'auto'; v.src = src; }
+    }
+    function run(v) { var p = v.play(); return p && p.catch ? p : Promise.resolve(); }
+    function cross() {
+      var a = vids[cur], ni = (cur + 1) % vids.length, b = vids[ni];
+      if (b.readyState < 3) return;
+      fading = true; b.style.zIndex = ++z; b.classList.add('is-fading');
+      run(b).then(function () {
+        void b.offsetWidth; b.classList.add('is-on');
+        setTimeout(function () {
+          a.classList.remove('is-on', 'is-fading'); a.pause();
+          try { a.currentTime = 0; } catch (e) {}
+          cur = ni; fading = false;
+        }, FADE * 1000 + 60);
+      }).catch(function () { fading = false; });
+    }
+    function tick() {
+      raf = requestAnimationFrame(tick);
+      var v = vids[cur]; if (!v.duration || fading) return;
+      if (v.currentTime > v.duration * .3) load((cur + 1) % vids.length);
+      if (v.duration - v.currentTime <= FADE + .04) cross();
+    }
+    function sync() {
+      if (!started) return;
+      var on = started && inView && !document.hidden && !userPaused;
+      cancelAnimationFrame(raf); raf = 0;
+      vids.forEach(function (v, i) {
+        if (!on) v.pause();
+        else if ((i === cur || v.classList.contains('is-on')) && !v.ended) run(v).catch(function () {});
+      });
+      if (on) raf = requestAnimationFrame(tick);
+    }
+    function begin() {
+      var v = vids[cur]; load(cur);
+      run(v).then(function () {
+        v.style.zIndex = ++z; v.classList.add('is-on'); started = true; pauseBtn.hidden = false; sync();
+      }).catch(function (e) {
+        if (started || !e || e.name !== 'NotAllowedError') return;
+        still(); document.addEventListener('pointerdown', function () { begin(); }, { once: true });
+      });
+    }
+    pauseBtn.addEventListener('click', function () {
+      userPaused = !userPaused; pauseBtn.classList.toggle('is-paused', userPaused);
+      pauseBtn.setAttribute('aria-label', userPaused ? 'تشغيل الفيديو' : 'إيقاف الفيديو'); sync();
+    });
+    document.addEventListener('visibilitychange', sync);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { inView = en[en.length - 1].isIntersecting; sync(); }, { threshold: .08 }).observe(film);
+    // عند تدوير الجهاز أو تغيير الحجم: نرجع للمشهد الأول بالنسخة المناسبة
+    var onWide = function () {
+      vids.forEach(function (v) { v.pause(); v.classList.remove('is-on', 'is-fading'); v.removeAttribute('src'); v.load(); });
+      cur = 0; fading = false; if (started) begin();
+    };
+    if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
+    load(0);
+    return { play: begin };
+  }
+
   /* التشغيل */
   renderGrid(); initFilters(); initMilk();
-  runIntro(function () { initReveal(); routeFromHash(); });
+  var hero = initHero();
+  runIntro(function () { initReveal(); routeFromHash(); hero.play(); });
 })();

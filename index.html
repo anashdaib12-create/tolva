@@ -92,11 +92,22 @@
 
 <main id="top">
   <!-- ============ 01 الواجهة ============ -->
-  <section class="hero">
-    <div class="hero__pattern" aria-hidden="true"></div>
+  <section class="hero" id="hero">
+    <div class="hero__film" id="heroFilm" role="img" aria-label="علبة تولفا الخضراء تُفتح وتكشف حبات المعمول، ثم المعمول عن قرب مع التمر والقمح">
+      <picture id="heroPoster">
+        <source media="(prefers-reduced-motion: reduce) and (min-width: 640px)" srcset="media/hero-still-d.webp">
+        <source media="(prefers-reduced-motion: reduce)" srcset="media/hero-still-m.webp">
+        <source media="(min-width: 640px)" srcset="media/hero-poster-d.webp">
+        <img src="media/hero-poster-m.webp" alt="" width="720" height="720" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+    <div class="hero__veil" aria-hidden="true"></div>
     <div class="container hero__grid">
       <div class="hero__text">
-        <img class="hero__logo" data-reveal="up" src="images/brand/logo-tagline-green.svg" alt="تولفا — لكل لحظة مذاقها" width="361" height="201">
+        <picture class="hero__logo" data-reveal="up">
+          <source media="(min-width: 640px)" srcset="images/brand/logo-tagline-white.svg">
+          <img src="images/brand/logo-tagline-green.svg" alt="تولفا — لكل لحظة مذاقها" width="361" height="201">
+        </picture>
         <h1 data-reveal="up">طعم الأصالة...<br>بتفاصيل صحية.</h1>
         <p class="hero__lead" data-reveal="up">معمول وشعبيات محشوة بالتمر الفاخر، بخيارات من البر والدخن والشعير وبدون سكر مضاف — من القصيم إلى لحظاتك.</p>
         <div class="hero__cta" data-reveal="up">
@@ -105,13 +116,10 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>تواصل معنا</a>
         </div>
       </div>
-      <div class="hero__visual" data-reveal="scale">
-        <div class="hero__arch">
-          <img src="images/gallery/jar-dukhn.jpg" srcset="images/gallery/jar-dukhn.jpg 690w, images/gallery/jar-dukhn@2x.jpg 1380w" sizes="(min-width: 900px) 460px, 86vw" decoding="async" alt="مرطبان معمول دخن بدون سكر من تولفا مع حبات معمول وتمر" width="690" height="820" fetchpriority="high">
-        </div>
-        <img class="hero__float" data-parallax="0.06" src="images/products/maamoul-dukhn.webp" alt="" width="820" height="547">
-      </div>
     </div>
+    <button class="hero__pause" id="heroPause" type="button" aria-label="إيقاف الفيديو" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 6h2.6v12H8zM13.4 6H16v12h-2.6z"/><path class="i-play" d="M9 6.2v11.6l9-5.8z"/></svg>
+    </button>
   </section>
 
   <!-- ============ 04أ تمهيد مجموعة الحليب المحموس ============ -->
@@ -181,13 +189,14 @@
       <header class="section-head" data-reveal="up">
         <span class="kicker">منتجاتنا</span>
         <h2>لكل لحظة… مذاق</h2>
-        <p>ثمانية أصناف، لكلٍّ منها لونه ونقشه وحكايته.</p>
+        <p>اثنا عشر صنفاً، لكلٍّ منها لونه ونقشه وحكايته.</p>
       </header>
       <div class="filters" role="tablist" aria-label="تصفية المنتجات" data-reveal="up">
         <button type="button" class="chip is-active" data-filter="all" role="tab" aria-selected="true">الكل</button>
         <button type="button" class="chip" data-filter="maamoul" role="tab" aria-selected="false">المعمول</button>
         <button type="button" class="chip" data-filter="nosugar" role="tab" aria-selected="false">بدون سكر</button>
         <button type="button" class="chip" data-filter="sha3biyat" role="tab" aria-selected="false">الشعبيات</button>
+        <button type="button" class="chip" data-filter="petitfour" role="tab" aria-selected="false">البيتيفور</button>
       </div>
       <div class="grid" id="productGrid" data-stagger></div>
       <noscript><p class="noscript">لعرض المنتجات والطلب يرجى تفعيل JavaScript، أو التواصل معنا عبر واتساب: ‎+966 53 422 8333</p></noscript>
@@ -273,10 +282,14 @@
       <h2 id="pmName"></h2>
       <p class="pmodal__sub" id="pmSub"></p>
       <a class="btn btn--primary btn--block pmodal__store" href="https://salla.sa/tolva" target="_blank" rel="noopener">اطلب من المتجر الرسمي</a>
+      <div class="pmodal__inquiry" id="pmInquiry" hidden>
+        <p>للاستفسار عن الأسعار والتوفر وطلب هذا المنتج، تواصل معنا عبر واتساب.</p>
+        <a class="btn btn--primary btn--block" id="pmWa" href="https://wa.me/962790354412" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>استفسر عبر واتساب</a>
+      </div>
       <dl class="specs" id="pmSpecs"></dl>
-      <h3 class="pmodal__h">القيم الغذائية لكل حبة</h3>
+      <h3 class="pmodal__h" id="pmNutriH">القيم الغذائية لكل حبة</h3>
       <table class="nutri" id="pmNutri"></table>
-      <h3 class="pmodal__h">المكونات</h3>
+      <h3 class="pmodal__h" id="pmIngrH">المكونات</h3>
       <ul class="ingredients" id="pmIngr"></ul>
     </div>
   </article>
