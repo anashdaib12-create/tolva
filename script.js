@@ -98,9 +98,9 @@
   /* ---------------------------------------------------------
      2) روابط الطلب — كل أزرار الطلب تفتح المتجر الرسمي على سلة
      --------------------------------------------------------- */
-  var LINKS = { store: 'https://salla.sa/tolva', whatsapp: '966534228333', inquiry: '962790354412' };
+  var LINKS = { store: 'https://salla.sa/tolva', whatsapp: '966534228333' };
   function inquiryUrl(p) {
-    return 'https://wa.me/' + LINKS.inquiry + '?text=' + encodeURIComponent('مرحباً تولفا، أرغب بالاستفسار عن السعر والتوفر وطلب: ' + fullName(p));
+    return 'https://wa.me/' + LINKS.whatsapp + '?text=' + encodeURIComponent('مرحباً تولفا، أرغب بالاستفسار عن السعر والتوفر وطلب: ' + fullName(p));
   }
 
   var root = document.documentElement;
