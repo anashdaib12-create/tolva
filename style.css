@@ -436,9 +436,7 @@ button { font-family: inherit; }
 .milk__wa { display: flex; width: max-content; align-items: center; gap: 7px; margin: 14px auto 0; padding: 6px 2px; font-size: 14px; color: var(--green); text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgba(59, 102, 77, .35); }
 .milk__wa svg { width: 17px; height: 17px; fill: currentColor; }
 .pmodal__store { margin: 20px 0 0; }
-.pmodal__store + .pmodal__inquiry { margin-top: 10px; }
-.pmodal__inquiry { margin: 18px 0 14px; }
-.pmodal__inquiry p { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; line-height: 1.85; text-wrap: balance; }
+.pmodal__wa { margin: 10px 0 14px; }
 .pmodal__body [hidden] { display: none; }
 
 .pmodal__frame { position: relative; width: 100%; height: clamp(250px, 46svh, 420px); display: flex; justify-content: center; align-items: center; touch-action: pan-y; }

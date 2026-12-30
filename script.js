@@ -71,26 +71,26 @@
       ingredients: ['دقيق', 'سكر', 'بيض', 'حليب', 'كراميل', 'جلوكوز', 'فانيليا'],
       nutrition: { energy: 115, protein: 4, fat: 7, carbs: 12, fiber: 2 }
     },
-    /* منتجات مضافة من صور العميل: order = 'whatsapp'.
+    /* منتجات مضافة من صور العميل.
        عدد الحبات والوزن والمكونات والقيم الغذائية تُضاف عند تأكيدها، وما دامت ناقصة لا يظهر مكانها شيء */
     {
       id: 'mini-abyad', name: 'ميني بايتس حشوة تمر', variant: 'بالعجينة الفاتحة', category: ['sha3biyat'],
-      color: '#8C7F63', pattern: 'gold', order: 'whatsapp',
+      color: '#8C7F63', pattern: 'gold',
       image: 'images/products/mini-abyad.webp', photos: ['images/gallery/mini-abyad.webp']
     },
     {
       id: 'jawziya-caramel', name: 'جوزية بالكراميل', variant: 'محشوة بالكراميل', category: ['sha3biyat'],
-      color: '#7C6FA0', pattern: 'purple', order: 'whatsapp',
+      color: '#7C6FA0', pattern: 'purple',
       image: 'images/products/jawziya-caramel.webp', photos: ['images/gallery/jawziya-caramel.webp']
     },
     {
       id: 'habba-kamila', name: 'معمول الحبة الكاملة بالتمر', variant: 'بدون سكر', category: ['maamoul', 'nosugar'],
-      weight: 545, color: '#5C6B52', pattern: 'green', order: 'whatsapp',
+      weight: 545, color: '#5C6B52', pattern: 'green',
       image: 'images/products/habba-kamila.webp', photos: ['images/gallery/habba-jar.webp']
     },
     {
       id: 'petitfour-fustuq', name: 'بيتيفور فستق', variant: 'مغطى بالفستق', category: ['petitfour'],
-      color: '#85606B', pattern: 'maroon', order: 'whatsapp',
+      color: '#85606B', pattern: 'maroon',
       image: 'images/products/petitfour-fustuq.webp', photos: ['images/gallery/petitfour-1.webp']
     }
   ];
@@ -99,14 +99,9 @@
      2) روابط الطلب — كل أزرار الطلب تفتح المتجر الرسمي على سلة
      --------------------------------------------------------- */
   var LINKS = { store: 'https://salla.sa/tolva', whatsapp: '966534228333' };
-  /* المعمول والبيتيفور والقرصية: خياران للطلب، المتجر الرسمي وتحته واتساب.
-     الباقي: خيار واحد، المتجر، أو واتساب للمنتج اللي فيه order: 'whatsapp' */
-  function orderBoth(p) { return p.category.indexOf('maamoul') > -1 || p.category.indexOf('petitfour') > -1 || p.id.indexOf('qursiya') === 0; }
-  function canStore(p) { return orderBoth(p) || p.order !== 'whatsapp'; }
-  function canWa(p) { return orderBoth(p) || p.order === 'whatsapp'; }
-  function waLabel(p) { return orderBoth(p) ? 'اطلب عبر واتساب' : 'استفسر عبر واتساب'; }
+  /* كل منتج إله خياران: المتجر الرسمي، وتحته واتساب برسالة جاهزة باسمه */
   function inquiryUrl(p) {
-    return 'https://wa.me/' + LINKS.whatsapp + '?text=' + encodeURIComponent((orderBoth(p) ? 'مرحباً تولفا، أرغب بطلب: ' : 'مرحباً تولفا، أرغب بالاستفسار عن السعر والتوفر وطلب: ') + fullName(p));
+    return 'https://wa.me/' + LINKS.whatsapp + '?text=' + encodeURIComponent('مرحباً تولفا، أرغب بطلب: ' + fullName(p));
   }
 
   var root = document.documentElement;
@@ -280,8 +275,8 @@
           '<p class="card__sub">' + esc(p.variant) + '</p>' +
           (meta(p) ? '<p class="card__meta">' + meta(p) + '</p>' : '') +
           '<div class="card__foot">' +
-            (canStore(p) ? '<a class="btn btn--primary btn--block card__store" href="' + LINKS.store + '" target="_blank" rel="noopener" aria-label="اطلب ' + esc(p.name) + ' من المتجر الرسمي">اطلب من المتجر الرسمي</a>' : '') +
-            (canWa(p) ? '<a class="btn btn--block card__wa ' + (canStore(p) ? 'btn--ghost' : 'btn--primary') + '" href="' + inquiryUrl(p) + '" target="_blank" rel="noopener" aria-label="' + waLabel(p) + ': ' + esc(fullName(p)) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>' + waLabel(p) + '</a>' : '') +
+            '<a class="btn btn--primary btn--block card__store" href="' + LINKS.store + '" target="_blank" rel="noopener" aria-label="اطلب ' + esc(p.name) + ' من المتجر الرسمي">اطلب من المتجر الرسمي</a>' +
+            '<a class="btn btn--ghost btn--block card__wa" href="' + inquiryUrl(p) + '" target="_blank" rel="noopener" aria-label="اطلب ' + esc(fullName(p)) + ' عبر واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>اطلب عبر واتساب</a>' +
           '</div>' +
         '</div>' +
       '</article>';
@@ -328,9 +323,7 @@
     $('#pmIngr').innerHTML = (p.ingredients || []).map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('');
     $('#pmNutriH').hidden = $('#pmNutri').hidden = !n;
     $('#pmIngrH').hidden = $('#pmIngr').hidden = !p.ingredients;
-    $('.pmodal__store', modal).hidden = !canStore(p);
-    $('#pmInquiry').hidden = !canWa(p); $('#pmInquiry p').hidden = orderBoth(p);
-    if (canWa(p)) { var w = $('#pmWa'); w.href = inquiryUrl(p); $('span', w).textContent = waLabel(p); w.classList.toggle('btn--ghost', orderBoth(p)); w.classList.toggle('btn--primary', !orderBoth(p)); }
+    $('#pmWa').href = inquiryUrl(p);
     mountImages(p);
     lock(true);
     clearTimeout(mCloseT); modal.classList.remove('is-closing');
