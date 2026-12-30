@@ -60,7 +60,7 @@
     {
       id: 'mini-bites', name: 'ميني بايتس حشوة تمر', variant: 'بر', category: ['sha3biyat'],
       pieces: 30, weight: 450, color: '#5F9D7D', pattern: 'green',
-      image: 'images/products/mini-bites-jar.webp', photos: ['images/gallery/mini-bites-jar.webp'],
+      image: 'images/products/mini-bites-burr.webp', photos: ['images/gallery/mini-bites-burr.webp'],
       ingredients: ['دقيق بر', 'عجينة تمر فاخر', 'زبدة حيواني', 'حليب', 'هيل', 'سكر'],
       nutrition: { energy: 107, protein: 1, fat: 5, carbs: 15, fiber: 1 }
     },
