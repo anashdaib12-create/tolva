@@ -18,56 +18,56 @@
     {
       id: 'maamoul-burr', name: 'معمول بر بدون سكر', variant: 'هشة حشوة تمر', category: ['maamoul', 'nosugar'],
       pieces: 24, weight: 340, color: '#A28364', pattern: 'brown',
-      image: 'images/products/maamoul-burr.webp', photos: ['images/gallery/jar-burr.jpg'],
+      image: 'images/products/maamoul-burr.webp', photos: ['images/gallery/jar-burr.webp'],
       ingredients: ['دقيق بر', 'سمن نباتي', 'ماء', 'خميرة', 'مطيبات'],
       nutrition: { energy: 115, protein: 1, fat: 6, carbs: 14, fiber: 2 }
     },
     {
       id: 'maamoul-dukhn', name: 'معمول دخن بدون سكر', variant: 'هشة حشوة تمر', category: ['maamoul', 'nosugar'],
       pieces: 24, weight: 340, color: '#9C9C5D', pattern: 'gold',
-      image: 'images/products/maamoul-dukhn.webp', photos: ['images/gallery/jar-dukhn.jpg'],
+      image: 'images/products/maamoul-dukhn.webp', photos: ['images/gallery/jar-dukhn.webp'],
       ingredients: ['دقيق بر', 'سمن نباتي', 'ماء', 'خميرة', 'مطيبات'],
       nutrition: { energy: 106, protein: 1.25, fat: 3.75, carbs: 16.75, fiber: 1.5 }
     },
     {
       id: 'maamoul-abyad', name: 'معمول أبيض بالسكر', variant: 'هشة حشوة تمر', category: ['maamoul'],
       pieces: 24, weight: 340, color: '#8A9986', pattern: 'green',
-      image: 'images/products/maamoul-abyad.webp', photos: ['images/gallery/jar-abyad.jpg'],
+      image: 'images/products/maamoul-abyad.webp', photos: ['images/gallery/jar-abyad.webp'],
       ingredients: ['دقيق', 'سمن نباتي', 'ماء', 'سكر', 'خميرة', 'مطيبات'],
       nutrition: { energy: 106, protein: 1, fat: 4, carbs: 16, fiber: 1 }
     },
     {
       id: 'maqshousha', name: 'مقشوشة تمر', variant: 'من التراث الحايلي', category: ['sha3biyat'],
       pieces: 18, weight: 400, color: '#4E4E44', pattern: 'charcoal',
-      image: 'images/products/maqshousha.webp', photos: ['images/gallery/box-charcoal.jpg'],
+      image: 'images/products/maqshousha.webp', photos: ['images/gallery/box-charcoal.webp'],
       ingredients: ['دقيق بر', 'زبدة', 'عجينة تمر فاخر', 'حليب', 'سكر', 'عسل', 'مطيبات', 'سمسم'],
       nutrition: { energy: 89, protein: 1, fat: 4, carbs: 12, fiber: 1 }
     },
     {
       id: 'qursiya-shaeer', name: 'قرصية الشعير', variant: 'حشوة التمر بدون سكر', category: ['sha3biyat', 'nosugar'],
       pieces: 18, weight: 450, color: '#804851', pattern: 'maroon',
-      image: 'images/products/qursiya-shaeer.webp', photos: ['images/gallery/box-maroon.jpg'],
+      image: 'images/products/qursiya-shaeer.webp', photos: ['images/gallery/box-maroon.webp'],
       ingredients: ['شعير', 'دقيق بر', 'عجينة تمر فاخر', 'بيض', 'نشاء', 'ملح', 'بيكنج بودر', 'جلوكوز', 'زيت نباتي النخيل'],
       nutrition: { energy: 56, protein: 1, fat: 2, carbs: 8, fiber: 1 }
     },
     {
       id: 'qursiya-burr', name: 'قرصية البر بزيت الزيتون', variant: 'حشوة تمر بدون سكر', category: ['sha3biyat', 'nosugar'],
       pieces: 18, weight: 440, color: '#BBA05C', pattern: 'gold',
-      image: 'images/products/qursiya-burr.webp', photos: ['images/gallery/box-gold.jpg'],
+      image: 'images/products/qursiya-burr.webp', photos: ['images/gallery/box-gold.webp'],
       ingredients: ['دقيق بر', 'شوفان حبة كاملة', 'عجينة تمر فاخرة', 'زيت الزيتون (الجوف)', 'دبس', 'حليب'],
       nutrition: { energy: 97, protein: 1, fat: 4, carbs: 15, fiber: 1 }
     },
     {
       id: 'mini-bites', name: 'ميني بايتس حشوة تمر', variant: 'بر', category: ['sha3biyat'],
       pieces: 30, weight: 450, color: '#5F9D7D', pattern: 'green',
-      image: 'images/products/mini-bites.webp', photos: ['images/gallery/box-green.jpg'],
+      image: 'images/products/mini-bites.webp', photos: ['images/gallery/box-green.webp'],
       ingredients: ['دقيق بر', 'عجينة تمر فاخر', 'زبدة حيواني', 'حليب', 'هيل', 'سكر'],
       nutrition: { energy: 107, protein: 1, fat: 5, carbs: 15, fiber: 1 }
     },
     {
       id: 'jawziya', name: 'جوزية الحليب المحموس', variant: 'بالكراميل', category: ['sha3biyat'],
       pieces: 20, weight: 365, color: '#665B91', pattern: 'purple',
-      image: 'images/products/jawziya.webp', photos: ['images/gallery/box-purple.jpg'],
+      image: 'images/products/jawziya.webp', photos: ['images/gallery/box-purple.webp'],
       ingredients: ['دقيق', 'سكر', 'بيض', 'حليب', 'كراميل', 'جلوكوز', 'فانيليا'],
       nutrition: { energy: 115, protein: 4, fat: 7, carbs: 12, fiber: 2 }
     },
@@ -86,12 +86,12 @@
     {
       id: 'habba-kamila', name: 'معمول الحبة الكاملة بالتمر', variant: 'بدون سكر', category: ['maamoul', 'nosugar'],
       weight: 545, color: '#5C6B52', pattern: 'green', order: 'whatsapp',
-      image: 'images/products/habba-kamila.webp', photos: ['images/gallery/habba-jar.webp', 'images/gallery/habba-detail.webp']
+      image: 'images/products/habba-kamila.webp', photos: ['images/gallery/habba-jar.webp']
     },
     {
       id: 'petitfour-fustuq', name: 'بيتيفور فستق', variant: 'مغطى بالفستق', category: ['petitfour'],
       color: '#85606B', pattern: 'maroon', order: 'whatsapp',
-      image: 'images/products/petitfour-fustuq.webp', photos: ['images/gallery/petitfour-1.webp', 'images/gallery/petitfour-2.webp']
+      image: 'images/products/petitfour-fustuq.webp', photos: ['images/gallery/petitfour-1.webp']
     }
   ];
 
@@ -99,8 +99,14 @@
      2) روابط الطلب — كل أزرار الطلب تفتح المتجر الرسمي على سلة
      --------------------------------------------------------- */
   var LINKS = { store: 'https://salla.sa/tolva', whatsapp: '966534228333' };
+  /* المعمول والبيتيفور والقرصية: خياران للطلب، المتجر الرسمي وتحته واتساب.
+     الباقي: خيار واحد، المتجر، أو واتساب للمنتج اللي فيه order: 'whatsapp' */
+  function orderBoth(p) { return p.category.indexOf('maamoul') > -1 || p.category.indexOf('petitfour') > -1 || p.id.indexOf('qursiya') === 0; }
+  function canStore(p) { return orderBoth(p) || p.order !== 'whatsapp'; }
+  function canWa(p) { return orderBoth(p) || p.order === 'whatsapp'; }
+  function waLabel(p) { return orderBoth(p) ? 'اطلب عبر واتساب' : 'استفسر عبر واتساب'; }
   function inquiryUrl(p) {
-    return 'https://wa.me/' + LINKS.whatsapp + '?text=' + encodeURIComponent('مرحباً تولفا، أرغب بالاستفسار عن السعر والتوفر وطلب: ' + fullName(p));
+    return 'https://wa.me/' + LINKS.whatsapp + '?text=' + encodeURIComponent((orderBoth(p) ? 'مرحباً تولفا، أرغب بطلب: ' : 'مرحباً تولفا، أرغب بالاستفسار عن السعر والتوفر وطلب: ') + fullName(p));
   }
 
   var root = document.documentElement;
@@ -267,17 +273,15 @@
       return '<article class="card" data-reveal="up" data-cat="' + p.category.join(' ') + '" style="--c:' + p.color + ';--pat:' + patUrl(p) + '">' +
         '<button class="card__media" type="button" data-open="' + p.id + '" aria-label="تفاصيل ' + esc(fullName(p)) + '">' +
           (noSugar ? '<span class="card__badge">بدون سكر</span>' : '') +
-          '<img src="' + p.image + '" alt="' + esc(fullName(p)) + '" loading="lazy" width="820" height="547">' +
+          '<img src="' + p.image + '" srcset="' + p.image.replace('.webp', '-480.webp') + ' 480w, ' + p.image + ' 820w" sizes="(min-width: 1100px) 230px, (min-width: 900px) 27vw, (min-width: 640px) 40vw, 78vw" alt="' + esc(fullName(p)) + '" loading="lazy" decoding="async" width="820" height="547">' +
         '</button>' +
         '<div class="card__body">' +
-          '<h3 class="card__name">' + esc(p.name) + '</h3>' +
+          '<h3 class="card__name"><button type="button" data-open="' + p.id + '">' + esc(p.name) + '</button></h3>' +
           '<p class="card__sub">' + esc(p.variant) + '</p>' +
           (meta(p) ? '<p class="card__meta">' + meta(p) + '</p>' : '') +
           '<div class="card__foot">' +
-            (p.order === 'whatsapp'
-              ? '<a class="btn btn--primary btn--block card__store" href="' + inquiryUrl(p) + '" target="_blank" rel="noopener" aria-label="استفسر عن ' + esc(fullName(p)) + ' عبر واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>استفسر عبر واتساب</a>'
-              : '<a class="btn btn--primary btn--block card__store" href="' + LINKS.store + '" target="_blank" rel="noopener" aria-label="اطلب ' + esc(p.name) + ' من المتجر الرسمي">اطلب من المتجر الرسمي</a>') +
-            '<button class="card__more" type="button" data-open="' + p.id + '">التفاصيل</button>' +
+            (canStore(p) ? '<a class="btn btn--primary btn--block card__store" href="' + LINKS.store + '" target="_blank" rel="noopener" aria-label="اطلب ' + esc(p.name) + ' من المتجر الرسمي">اطلب من المتجر الرسمي</a>' : '') +
+            (canWa(p) ? '<a class="btn btn--block card__wa ' + (canStore(p) ? 'btn--ghost' : 'btn--primary') + '" href="' + inquiryUrl(p) + '" target="_blank" rel="noopener" aria-label="' + waLabel(p) + ': ' + esc(fullName(p)) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>' + waLabel(p) + '</a>' : '') +
           '</div>' +
         '</div>' +
       '</article>';
@@ -324,52 +328,87 @@
     $('#pmIngr').innerHTML = (p.ingredients || []).map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('');
     $('#pmNutriH').hidden = $('#pmNutri').hidden = !n;
     $('#pmIngrH').hidden = $('#pmIngr').hidden = !p.ingredients;
-    var wa = p.order === 'whatsapp';
-    $('.pmodal__store', modal).hidden = wa; $('#pmInquiry').hidden = !wa;
-    if (wa) $('#pmWa').href = inquiryUrl(p);
-    // الصور: صورة المنتج + صور العلبة/المرطبان
-    mImgs = [p.image].concat(p.photos || []);
-    mIdx = -1;
-    $('#pmThumbs').innerHTML = mImgs.length > 1 ? mImgs.map(function (src, i) {
-      return '<button type="button" data-img="' + i + '" aria-label="صورة ' + (i + 1) + ' من ' + mImgs.length + '"><img src="' + src + '" alt="" loading="lazy"></button>';
-    }).join('') : '';
-    $$('#pmThumbs button').forEach(function (b) {
-      b.addEventListener('click', function () { setModalImage(+b.getAttribute('data-img')); });
-    });
-    $$('[data-pm]', modal).forEach(function (b) { b.hidden = mImgs.length < 2; });
-    setModalImage(0, true);
-    modal.hidden = false; document.body.style.overflow = 'hidden';
-    panel.scrollTop = 0; var body = $('.pmodal__body', modal); if (body) body.scrollTop = 0;
+    $('.pmodal__store', modal).hidden = !canStore(p);
+    $('#pmInquiry').hidden = !canWa(p); $('#pmInquiry p').hidden = orderBoth(p);
+    if (canWa(p)) { var w = $('#pmWa'); w.href = inquiryUrl(p); $('span', w).textContent = waLabel(p); w.classList.toggle('btn--ghost', orderBoth(p)); w.classList.toggle('btn--primary', !orderBoth(p)); }
+    mountImages(p);
+    lock(true);
+    clearTimeout(mCloseT); modal.classList.remove('is-closing');
+    modal.hidden = false; panel.scrollTop = 0; var body = $('.pmodal__body', modal); if (body) body.scrollTop = 0;
+    if (!reduceMotion) void panel.offsetWidth;            // نقطة البداية للانتقال
+    modal.classList.add('is-open');
     $('.icon-close', modal).focus({ preventScroll: true });
     if (!fromHash && location.hash !== '#p-' + id) history.pushState(null, '', '#p-' + id);
   }
-  /* معرض النافذة: أسهم + سحب + لوحة المفاتيح، مع انتقال ناعم */
-  var mImgs = [], mIdx = 0, mFadeT = null;
-  function setModalImage(i, instant) {
-    var n = mImgs.length; if (!n) return;
-    i = (i + n) % n; if (i === mIdx) return;
-    mIdx = i;
-    var img = $('#pmImg');
-    var apply = function () {
-      img.src = mImgs[i]; img.alt = fullName(mProduct) + (n > 1 ? ' — صورة ' + (i + 1) + ' من ' + n : '');
-      img.classList.toggle('is-photo', i > 0);
-      var show = function () { img.classList.remove('is-fading'); };
-      if (img.complete) requestAnimationFrame(show); else { img.onload = show; img.onerror = show; }
-    };
-    clearTimeout(mFadeT);
-    if (instant || reduceMotion) { apply(); img.classList.remove('is-fading'); }
-    else { img.classList.add('is-fading'); mFadeT = setTimeout(apply, 180); }
-    $$('#pmThumbs button').forEach(function (x, k) { x.classList.toggle('is-active', k === i); x.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+
+  /* ---- صور النافذة ----
+     كل صورة طبقة ثابتة بتنبني مرة وحدة لكل منتج وبتضل محفوظة: ما في تحميل ثاني ولا تبديل src.
+     الطبقة الجديدة ما بتظهر إلا بعد ما تجهز بالكامل (decode)، والقديمة بتضل مكانها لحد وقتها، فما بيظهر إطار فاضي. */
+  var mSets = {}, mLayers = [], mIdx = 0, mWant = 0, mCloseT = 0;
+  function imagesOf(p) {
+    if (mSets[p.id]) return mSets[p.id];
+    var srcs = [p.image].concat(p.photos || []);
+    return (mSets[p.id] = srcs.map(function (src, i) {
+      var d = document.createElement('div'), im = new Image();
+      d.className = 'pmodal__layer' + (i ? ' is-photo' : ''); im.decoding = 'async'; im.draggable = false;
+      im.alt = fullName(p) + (srcs.length > 1 ? ' — صورة ' + (i + 1) + ' من ' + srcs.length : '');
+      im.src = src; d.appendChild(im);
+      var ready = im.decode ? im.decode().catch(function () {}) : new Promise(function (r) { im.onload = im.onerror = r; });
+      var b = document.createElement('button'), th = new Image();
+      b.type = 'button'; b.setAttribute('data-img', i); b.setAttribute('aria-label', 'صورة ' + (i + 1) + ' من ' + srcs.length);
+      th.alt = ''; th.width = th.height = 54; th.decoding = 'async'; if (srcs.length > 1) th.src = src.replace('.webp', '-t.webp'); b.appendChild(th);
+      return { el: d, thumb: b, ready: ready };
+    }));
+  }
+  /* تجهيز الصور قبل الضغط: أول ما يلمس الزائر المنتج، أو لما المنتج يستقر قدامه */
+  function warm(id) { if (byId[id]) imagesOf(byId[id]); }
+  function mountImages(p) {
+    var frame = $('#pmFrame'); mLayers.forEach(function (l) { l.el.remove(); });
+    mLayers = imagesOf(p); mIdx = mWant = 0;
+    mLayers.forEach(function (l, i) { l.el.classList.toggle('is-on', i === 0); l.el.setAttribute('aria-hidden', i ? 'true' : 'false'); l.el.style.setProperty('--from', '0px'); frame.insertBefore(l.el, frame.firstElementChild); });
+    var many = mLayers.length > 1;
+    var tb = $('#pmThumbs'); tb.textContent = ''; if (many) mLayers.forEach(function (l) { tb.appendChild(l.thumb); });
+    $$('[data-pm]', modal).forEach(function (b) { b.hidden = !many; });
+    markThumb(0);
+  }
+  function markThumb(i) { $$('#pmThumbs button').forEach(function (x, k) { x.classList.toggle('is-active', k === i); x.setAttribute('aria-current', k === i ? 'true' : 'false'); }); }
+  function setModalImage(i, dir) {
+    var n = mLayers.length; if (n < 2) return;
+    i = (i + n) % n; if (i === mWant) return;
+    dir = dir || (i > mWant ? 1 : -1); mWant = i; markThumb(i);
+    var set = mLayers, next = set[i];
+    next.ready.then(function () {
+      if (set !== mLayers || mWant !== i || mIdx === i) return;   // الزائر سبقنا لصورة ثانية
+      var old = set[mIdx]; mIdx = i;
+      old.el.style.setProperty('--from', dir * 22 + 'px'); next.el.style.setProperty('--from', -dir * 22 + 'px');
+      /* نقطة بداية الحركة بتنضبط بس إذا الصورة مخفية بالكامل؛ وإلا بترجع من مكانها بدون رمشة */
+      if (getComputedStyle(next.el).opacity === '0') { next.el.style.transition = 'none'; void next.el.offsetWidth; next.el.style.transition = ''; }
+      set.forEach(function (l, k) { l.el.classList.toggle('is-on', k === i); l.el.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+    });
   }
   $$('[data-pm]', modal).forEach(function (b) {
-    b.addEventListener('click', function () { setModalImage(mIdx + +b.getAttribute('data-pm')); });
+    b.addEventListener('click', function () { var d = +b.getAttribute('data-pm'); setModalImage(mWant + d, d); });
   });
-  onSwipe($('#pmFrame'), function (dir) { if (mImgs.length > 1) setModalImage(mIdx + dir); });
+  $('#pmThumbs').addEventListener('click', function (e) { var b = e.target.closest('[data-img]'); if (b) setModalImage(+b.getAttribute('data-img')); });
+  onSwipe($('#pmFrame'), function (dir) { setModalImage(mWant + dir, dir); });
+
+  /* قفل الصفحة ورا النافذة، بدون ما تنزاح على الكمبيوتر لما يختفي شريط التمرير */
+  var lockY = 0;
+  function lock(on) {
+    if (on === root.classList.contains('pm-lock')) return;
+    if (on) lockY = window.scrollY;
+    var bar = on ? window.innerWidth - root.clientWidth : 0;
+    root.style.setProperty('--bar', bar + 'px'); root.classList.toggle('pm-lock', on);
+  }
   function closeProduct(fromHash) {
-    if (modal.hidden) return;
-    modal.hidden = true; document.body.style.overflow = '';
+    if (modal.hidden || modal.classList.contains('is-closing')) return;
+    modal.classList.add('is-closing'); modal.classList.remove('is-open');
+    clearTimeout(mCloseT);
+    mCloseT = setTimeout(function () { modal.hidden = true; modal.classList.remove('is-closing'); lock(false); }, reduceMotion ? 0 : 300);
     if (!fromHash && /^#p-/.test(location.hash)) history.pushState(null, '', location.pathname + location.search);
     if (lastFocus) lastFocus.focus({ preventScroll: true });
+    /* زر الرجوع بالمتصفح ممكن يحرّك الصفحة؛ بنرجّعها لنفس مكان المنتج */
+    if (fromHash) { var y = lockY, back = function () { if (Math.abs(window.scrollY - y) > 1) window.scrollTo({ top: y, behavior: 'instant' }); }; back(); requestAnimationFrame(function () { requestAnimationFrame(back); }); }
   }
   function routeFromHash() {
     var m = /^#p-([\w-]+)$/.exec(location.hash);
@@ -387,12 +426,24 @@
     if ((el = t.closest('a[href^="#p-"]'))) { e.preventDefault(); openProduct(el.getAttribute('href').slice(3)); return; }
   });
   document.addEventListener('keydown', function (e) {
-    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !modal.hidden && mImgs.length > 1) {
-      setModalImage(mIdx + (e.key === 'ArrowLeft' ? 1 : -1)); return;
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && modal.classList.contains('is-open')) {
+      var kd = e.key === 'ArrowLeft' ? 1 : -1; setModalImage(mWant + kd, kd); return;
     }
     if (e.key !== 'Escape') return;
     closeProduct();
   });
+  /* التجهيز المسبق */
+  document.addEventListener('pointerdown', function (e) { var o = e.target.closest && e.target.closest('[data-open]'); if (o) warm(o.getAttribute('data-open')); }, { passive: true });
+  function initWarm() {
+    var net = navigator.connection; if ((net && net.saveData) || !('IntersectionObserver' in window)) return;
+    var wait = {}, io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) {
+        var id = x.target.getAttribute('data-open'); clearTimeout(wait[id]);
+        if (x.isIntersecting) wait[id] = setTimeout(function () { warm(id); io.unobserve(x.target); }, 350);
+      });
+    }, { threshold: .5 });
+    $$('.card__media').forEach(function (m) { io.observe(m); });
+  }
   window.addEventListener('popstate', routeFromHash);
   window.addEventListener('hashchange', routeFromHash);
 
@@ -618,5 +669,5 @@
   /* التشغيل */
   renderGrid(); initFilters(); initMilk();
   var hero = initHero();
-  runIntro(function () { initReveal(); routeFromHash(); hero.play(); });
+  runIntro(function () { initReveal(); initWarm(); routeFromHash(); hero.play(); });
 })();
